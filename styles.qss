@@ -1,0 +1,214 @@
+QWidget { color: @TEXTO@; }
+QDialog, QMainWindow, QMenuBar, QMenu, QStatusBar, QToolTip { background-color: @FONDO@; color: @TEXTO@; }
+QLabel { background: transparent; }
+QCheckBox, QRadioButton { background: transparent; }
+QLineEdit, QSpinBox, QDoubleSpinBox, QComboBox {
+    background-color: @FONDO@; color: @TEXTO@; border: 2px solid black; padding: 2px 6px;
+}
+QTableWidget, QListWidget {
+    background-color: @FONDO@; color: @TEXTO@; gridline-color: black;
+    selection-background-color: @TEXTO@; selection-color: @FONDO@;
+}
+QTableWidget QHeaderView::section {
+    background-color: @FONDO_OSC@; color: @TEXTO@; border: 1px solid black; padding: 4px; font-weight: bold;
+}
+QMessageBox QLabel, QInputDialog QLabel { color: @TEXTO@; }
+QCalendarWidget QWidget { background-color: @FONDO@; color: @TEXTO@; }
+QScrollBar:vertical { background: @FONDO_OSC@; width: 14px; }
+QScrollBar::handle:vertical { background: #6b6b6b; min-height: 24px; border-radius: 4px; margin: 2px; }
+QScrollBar::add-line, QScrollBar::sub-line { height: 0; width: 0; }
+QScrollBar:horizontal { background: @FONDO_OSC@; height: 14px; }
+QScrollBar::handle:horizontal { background: #6b6b6b; min-width: 24px; border-radius: 4px; margin: 2px; }
+
+QWidget#lobby {
+    background-color: @FONDO@;
+}
+QLabel#lobbyEtiqueta {
+    font-size: 20px;
+    font-weight: bold;
+    color: @TEXTO@;
+}
+QLabel#lobbyError {
+    color: #b00000;
+    font-size: 13px;
+    min-height: 18px;
+}
+QWidget#lobby QLineEdit {
+    background: @FONDO@;
+    border: 2px solid black;
+    padding: 4px 6px;
+    font-size: 15px;
+}
+QPushButton#btnIngresar {
+    background-color: #4a86c5;
+    color: white;
+    border: 2px solid black;
+    font-size: 15px;
+}
+QPushButton#btnIngresar:hover   { background-color: #5c98d6; }
+QPushButton#btnIngresar:pressed { background-color: #3b72ab; }
+QPushButton#btnLink {
+    color: @TEXTO@;
+    text-decoration: underline;
+    border: none;
+    background: transparent;
+    font-size: 13px;
+}
+QPushButton#btnLink:hover { color: #555555; }
+
+QPushButton#btnAgregar {
+    background-color: #6daa44; color: white; border: 2px solid black;
+    padding: 6px 14px; font-weight: bold;
+}
+QPushButton#btnAgregar:hover   { background-color: #7cbb52; }
+QPushButton#btnAgregar:pressed { background-color: #5b9236; }
+QPushButton#btnModificar {
+    background-color: #006daf; color: white; border: 2px solid black;
+    padding: 6px 14px; font-weight: bold;
+}
+QPushButton#btnModificar:hover   { background-color: #0a83cf; }
+QPushButton#btnModificar:pressed { background-color: #005a91; }
+
+QPushButton#btnOk {
+    background-color: #00a000; color: white; border: 2px solid black;
+    padding: 6px 14px; font-weight: bold;
+}
+QPushButton#btnOk:hover { background-color: #00b800; }
+QPushButton#btnCancel {
+    background-color: #cc0000; color: white; border: 2px solid black;
+    padding: 6px 14px; font-weight: bold;
+}
+QPushButton#btnCancel:hover { background-color: #e00000; }
+QPushButton#btnAccion {
+    background-color: #333333; color: white; border: 2px solid black;
+    padding: 6px 14px;
+}
+QPushButton#btnAccion:hover { background-color: #4a4a4a; }
+
+QMainWindow, QWidget#centro { background-color: @FONDO@; }
+
+QMenuBar { background: @FONDO@; border-bottom: 2px solid black; font-size: 13px; }
+QMenuBar::item { padding: 6px 14px; background: transparent; }
+QMenuBar::item:selected { background: #9ec1f5; }
+
+QMenu { background: @FONDO@; border: 2px solid black; icon-size: 22px; }
+QMenu::item { padding: 7px 30px 7px 12px; }
+QMenu::icon { padding-left: 16px; }
+QMenu::item:selected { background: #9ec1f5; color: black; }
+QMenu::item:disabled { color: #999999; }
+
+QStatusBar { background: @FONDO@; border-top: 2px solid black; color: @TEXTO@; }
+
+QFrame#barraSuperior { background-color: @FONDO@; border-bottom: 2px solid black; }
+QLineEdit#filtro {
+    background: white; color: black;
+    border: 2px solid black; border-radius: 15px;
+    padding: 3px 8px 3px 4px; min-height: 22px; font-size: 13px;
+}
+
+QLabel#tituloPestana { font-size: 24px; font-weight: bold; color: @TEXTO@; padding: 2px 0 6px 0; }
+
+QTabWidget::pane { border: 2px solid black; background: @FONDO@; top: -2px; }
+QTabBar::tab {
+    color: @TEXTO@; border: 2px solid black;
+    padding: 4px 18px; margin-right: 3px; font-weight: bold; font-size: 12px;
+}
+
+QTabBar::tab:selected { border-bottom-color: @FONDO@; }
+QTabBar::tab:first  { background: @PRODUCTOS@; }
+QTabBar::tab:middle { background: @PROVEEDORES@; }
+QTabBar::tab:last   { background: @RESUMEN@; }
+
+QTabBar::tab:first:hover  { background: @PRODUCTOS_OSC@; }
+QTabBar::tab:middle:hover { background: @PROVEEDORES_OSC@; }
+QTabBar::tab:last:hover   { background: @RESUMEN_OSC@; }
+
+QWidget#paginaResumen { background: @RESUMEN@; }
+
+QTableView#tabla {
+    border: 2px solid black; gridline-color: black; color: @TEXTO@;
+    font-size: 13px; outline: 0;
+    selection-background-color: @TEXTO@;
+}
+QTableView#tabla::item { padding: 2px 6px; }
+QTableView#tabla QHeaderView::section {
+    color: @TEXTO@; border: 1px solid black; padding: 6px; font-weight: bold;
+}
+QTableView#tabla[tono="productos"]   { background: @PRODUCTOS@;   selection-color: @PRODUCTOS@; }
+QTableView#tabla[tono="proveedores"] { background: @PROVEEDORES@; selection-color: @PROVEEDORES@; }
+QTableView#tabla[tono="resumen"]     { background: @RESUMEN@;     selection-color: @RESUMEN@; }
+QTableView#tabla[tono="productos"]   QHeaderView::section { background: @PRODUCTOS_OSC@; }
+QTableView#tabla[tono="proveedores"] QHeaderView::section { background: @PROVEEDORES_OSC@; }
+QTableView#tabla[tono="resumen"]     QHeaderView::section { background: @RESUMEN_OSC@; }
+QTableView#tabla[marco="no"] { border: none; }
+QTableView#tabla[marco="no"] QHeaderView::section { border-top: none; }
+QTableView#tabla QTableCornerButton::section { background: @FONDO_OSC@; border: 1px solid black; }
+
+QFrame#tarjeta { background: @FONDO@; border: 2px solid black; border-radius: 6px; }
+QFrame#tarjeta QLabel { border: none; background: transparent; }
+QLabel#tarjetaValor { font-size: 20px; font-weight: bold; color: @TEXTO@; }
+QLabel#tarjetaTitulo { font-size: 12px; color: @TEXTO@; }
+QLabel#subtitulo { font-size: 18px; font-weight: bold; margin-top: 6px; }
+
+QPushButton:disabled,
+QPushButton#btnOk:disabled,
+QPushButton#btnCancel:disabled,
+QPushButton#btnAccion:disabled,
+QPushButton#btnAgregar:disabled,
+QPushButton#btnModificar:disabled {
+    background-color: #a8a8a8; color: #e2e2e2; border: 2px solid #6e6e6e;
+}
+
+QDialog#formulario { background-color: @FONDO@; }
+QLabel#tituloVentana { font-size: 32px; font-weight: bold; color: @TEXTO@; padding: 6px 0 6px 0; }
+QLabel#etiquetaForm { font-size: 17px; color: @TEXTO@; }
+QLabel#errorForm { color: #b00000; font-size: 13px; min-height: 18px; }
+QFrame#barraInferior { background: @FONDO@; border-top: 2px solid black; }
+
+QDialog#formulario QLineEdit, QDialog#formulario QSpinBox,
+QDialog#formulario QDoubleSpinBox, QDialog#formulario QComboBox {
+    background: @FONDO@; color: @TEXTO@; border: 2px solid black;
+    padding: 2px 6px; min-height: 24px; font-size: 13px;
+}
+QDialog#formulario QSpinBox, QDialog#formulario QDoubleSpinBox { padding-right: 24px; }
+QDialog#formulario QSpinBox[bloqueado="true"], QDialog#formulario QLineEdit[bloqueado="true"] { background: @FONDO_OSC@; color: @TEXTO@; }
+
+QDialog#formulario QSpinBox::up-button, QDialog#formulario QDoubleSpinBox::up-button {
+    subcontrol-origin: padding; subcontrol-position: top right; width: 20px;
+    border-left: 2px solid black; border-bottom: 1px solid black; background: @FONDO@;
+}
+QDialog#formulario QSpinBox::down-button, QDialog#formulario QDoubleSpinBox::down-button {
+    subcontrol-origin: padding; subcontrol-position: bottom right; width: 20px;
+    border-left: 2px solid black; border-top: 1px solid black; background: @FONDO@;
+}
+QDialog#formulario QSpinBox::up-button:pressed, QDialog#formulario QDoubleSpinBox::up-button:pressed,
+QDialog#formulario QSpinBox::down-button:pressed, QDialog#formulario QDoubleSpinBox::down-button:pressed { background: @FONDO_OSC@; }
+QDialog#formulario QSpinBox::up-arrow, QDialog#formulario QDoubleSpinBox::up-arrow {
+    image: url("{ASSETS}/flecha_arriba.png"); width: 9px; height: 7px;
+}
+QDialog#formulario QSpinBox::down-arrow, QDialog#formulario QDoubleSpinBox::down-arrow {
+    image: url("{ASSETS}/flecha_abajo.png"); width: 9px; height: 7px;
+}
+
+QComboBox::drop-down {
+    subcontrol-origin: padding; subcontrol-position: top right; width: 26px;
+    border-left: 2px solid black; background: @FONDO@;
+}
+QComboBox::down-arrow { image: url("{ASSETS}/flecha_abajo.png"); width: 10px; height: 8px; }
+QComboBox QAbstractItemView {
+    background: @FONDO@; color: @TEXTO@; border: 2px solid black;
+    selection-background-color: @TEXTO@; selection-color: @FONDO@; outline: 0;
+}
+
+QDialog#adminUsuarios { background-color: #e6f0fa; }
+QDialog#adminUsuarios QTableWidget { background-color: #f4f9fe; gridline-color: #5b8ec4; }
+QDialog#adminUsuarios QTableWidget QHeaderView::section { background-color: #bcd8f2; }
+QDialog#adminUsuarios QTableWidget QTableCornerButton::section { background-color: #bcd8f2; border: 1px solid black; }
+
+QDialog#adminUsuarios QPushButton#btnOk       { background-color: #6daa44; }
+QDialog#adminUsuarios QPushButton#btnOk:hover { background-color: #7cbb52; }
+QDialog#adminUsuarios QPushButton#btnCancel       { background-color: #e66b6b; }
+QDialog#adminUsuarios QPushButton#btnCancel:hover { background-color: #ee8080; }
+QDialog#adminUsuarios QPushButton#btnAccion       { background-color: #9cc3ea; color: @TEXTO@; }
+QDialog#adminUsuarios QPushButton#btnAccion:hover { background-color: #b3d2f0; }
+QDialog#adminUsuarios QTableWidget QHeaderView { background-color: #bcd8f2; }

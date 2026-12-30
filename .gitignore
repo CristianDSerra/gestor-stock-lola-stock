@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+build/
+dist/
+instalador/
+config.ini
+data/usuarios.json
+data/solicitudes.json
+backups/
+verificacion.txt

@@ -1,0 +1,22 @@
+{
+ "proveedores": [
+  {
+   "id": 1,
+   "nombre": "489489",
+   "direccion": "1891981",
+   "email": "891981891@gmail.com",
+   "telefono": "155611561"
+  }
+ ],
+ "productos": [
+  {
+   "id": 1,
+   "nombre": "418949",
+   "cantidad": 8498489.0,
+   "alerta": 498494.0,
+   "precio": 984984.0,
+   "proveedor_id": 1,
+   "ultima_reposicion": "2026-12-29"
+  }
+ ]
+}

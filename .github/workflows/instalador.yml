@@ -1,0 +1,56 @@
+name: Instalador de Windows
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  instalador:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generar el programa con PyInstaller
+        shell: cmd
+        run: |
+          python -m venv .venv
+          .venv\Scripts\python.exe -m pip install --upgrade pip
+          .venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements-build.txt
+          .venv\Scripts\python.exe -m PyInstaller --noconfirm --clean GestorStock.spec
+
+      - name: Autodiagnostico del programa generado
+        shell: pwsh
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          $p = Start-Process -FilePath "dist\GestorStock\GestorStock.exe" -ArgumentList "--verificar" -Wait -PassThru
+          Get-Content "$env:APPDATA\GestorStock\verificacion.txt"
+          if ($p.ExitCode -ne 0) { exit 1 }
+
+      - name: Crear el instalador con Inno Setup
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          & $iscc /DOMITIR_PYTHON /DSALIDA=instalador instalador.iss
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: instalador
+          path: instalador/*.exe
+
+      - name: Publicar en Releases
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: instalador/*.exe
